@@ -55,6 +55,21 @@
       },
       "outdoor_temperature": {
         "name": "Buitentemperatuur"
+      },
+      "indoor_fan_speed": {
+        "name": "Ventilatortoerental binnenunit"
+      },
+      "indoor_coil_temperature": {
+        "name": "Temperatuur warmtewisselaar binnenunit"
+      },
+      "compressor_frequency": {
+        "name": "Compressorfrequentie"
+      },
+      "compressor_current": {
+        "name": "Compressorstroom (ruwe waarde)"
+      },
+      "discharge_temperature": {
+        "name": "Persgastemperatuur"
       }
     },
     "switch": {
