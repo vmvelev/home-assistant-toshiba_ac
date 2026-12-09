@@ -1,4 +1,5 @@
 """Platform for sensor integration."""
+
 from __future__ import annotations
 
 from collections.abc import Sequence
@@ -249,3 +250,11 @@ class ToshibaHeartbeatSensor(ToshibaAcHeartbeatEntity, SensorEntity):
         if heartbeat is None:
             return None
         return getattr(heartbeat, self.entity_description.heartbeat_attr)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, str] | None:
+        """Return when the latest heartbeat arrived, so stale values can be spotted."""
+        heartbeat = self._device.ac_heartbeat
+        if heartbeat is None:
+            return None
+        return {"heartbeat_received_at": heartbeat.received_at.isoformat()}
