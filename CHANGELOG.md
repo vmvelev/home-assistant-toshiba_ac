@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+This release needs protocol library **`toshiba-ac-community` 0.8.1**.
+
+### Added - diagnostic sensors from the unit's heartbeat
+
+Every indoor unit sends a heartbeat to Toshiba's cloud about every 15 minutes. Besides the indoor and outdoor temperature it carries values that show whether the unit is really working, and they are now available as diagnostic sensors per AC:
+
+- Indoor fan speed (rpm)
+- Indoor coil temperature (°C)
+- Compressor frequency (Hz)
+- Compressor current (raw value; the unit is not known)
+- Discharge temperature (°C)
+
+They are disabled by default; enable them on the device page under *Diagnostic*. A sensor is `unknown` until the first heartbeat after a restart arrives, and while the unit reports no data for that value (outdoor values while the outdoor unit is idle). They help to spot a unit that reports heating or cooling but does not run: fan speed and compressor frequency stay at 0.
+
 ## [2026.11.0] - 2026-11-10
 
 ### Fixed - no more deprecation warnings on Home Assistant 2026.11

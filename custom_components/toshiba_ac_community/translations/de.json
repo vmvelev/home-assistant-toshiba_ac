@@ -54,6 +54,21 @@
       },
       "outdoor_temperature": {
         "name": "Außentemperatur"
+      },
+      "indoor_fan_speed": {
+        "name": "Innengerät-Lüfterdrehzahl"
+      },
+      "indoor_coil_temperature": {
+        "name": "Innengerät-Wärmetauschertemperatur"
+      },
+      "compressor_frequency": {
+        "name": "Verdichterfrequenz"
+      },
+      "compressor_current": {
+        "name": "Verdichterstrom (Rohwert)"
+      },
+      "discharge_temperature": {
+        "name": "Heißgastemperatur"
       }
     },
     "select": {

@@ -55,6 +55,21 @@
       },
       "outdoor_temperature": {
         "name": "Outdoor temperature"
+      },
+      "indoor_fan_speed": {
+        "name": "Indoor fan speed"
+      },
+      "indoor_coil_temperature": {
+        "name": "Indoor coil temperature"
+      },
+      "compressor_frequency": {
+        "name": "Compressor frequency"
+      },
+      "compressor_current": {
+        "name": "Compressor current (raw)"
+      },
+      "discharge_temperature": {
+        "name": "Discharge temperature"
       }
     },
     "switch": {
