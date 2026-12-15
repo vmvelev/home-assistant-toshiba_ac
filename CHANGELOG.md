@@ -2,9 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [2026.12.0] - 2026-12-15
 
-This release needs protocol library **`toshiba-ac-community` 0.8.1**.
+This release bundles protocol library **`toshiba-ac-community` 0.8.1**.
+
+### Added - energy monitoring for ducted units (model 5)
+
+Ducted units that Toshiba reports as model 5 now get the energy consumption sensor when they advertise energy reporting ([#51](https://github.com/vmvelev/home-assistant-toshiba_ac/discussions/51)). On a real unit the sensor matched the official app within 0.4% over a full day, and the difference is the app rounding to 10 Wh. Other units are unchanged. Found, tested and compared against the app by [@0rac](https://github.com/0rac).
 
 ### Added - diagnostic sensors from the unit's heartbeat
 
@@ -16,7 +20,7 @@ Every indoor unit sends a heartbeat to Toshiba's cloud about every 15 minutes. B
 - Compressor current (raw value; the unit is not known)
 - Discharge temperature (°C)
 
-They are disabled by default; enable them on the device page under *Diagnostic*. A sensor is `unknown` until the first heartbeat after a restart arrives, and while the unit reports no data for that value (outdoor values while the outdoor unit is idle). They help to spot a unit that reports heating or cooling but does not run: fan speed and compressor frequency stay at 0.
+They are disabled by default; enable them on the device page under *Diagnostic*. A sensor is `unknown` until the first heartbeat after a restart arrives, and while the unit reports no data for that value (outdoor values while the outdoor unit is idle). They help to spot a unit that reports heating or cooling but does not run: fan speed and compressor frequency stay at 0. Contributed by [@ivansrdic](https://github.com/ivansrdic) ([#52](https://github.com/vmvelev/home-assistant-toshiba_ac/pull/52)).
 
 ## [2026.11.0] - 2026-11-10
 
