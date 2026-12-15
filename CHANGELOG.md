@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026.12.0] - 2026-12-15
+
+This release bundles protocol library **`toshiba-ac-community` 0.8.1**.
+
+### Added - energy monitoring for ducted units (model 5)
+
+Ducted units that Toshiba reports as model 5 now get the energy consumption sensor when they advertise energy reporting ([#51](https://github.com/vmvelev/home-assistant-toshiba_ac/discussions/51)). On a real unit the sensor matched the official app within 0.4% over a full day, and the difference is the app rounding to 10 Wh. Other units are unchanged. Found, tested and compared against the app by [@0rac](https://github.com/0rac).
+
 ## [2026.11.0] - 2026-11-10
 
 ### Fixed - no more deprecation warnings on Home Assistant 2026.11

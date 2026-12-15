@@ -10,10 +10,10 @@
   "issue_tracker": "https://github.com/vmvelev/home-assistant-toshiba_ac/issues",
   "requirements": [
     "azure-iot-device==2.15.0rc1",
-    "toshiba-ac-community==0.8.0",
+    "toshiba-ac-community==0.8.1",
     "janus==1.0.0"
   ],
   "ssdp": [],
-  "version": "2026.11.0",
+  "version": "2026.12.0",
   "zeroconf": []
 }
