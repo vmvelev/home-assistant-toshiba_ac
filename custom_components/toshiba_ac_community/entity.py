@@ -62,20 +62,10 @@ class ToshibaAcStateEntity(ToshibaAcEntity):
         self.async_write_ha_state()
 
 
-def supports_heartbeat(device: ToshibaAcDevice) -> bool:
-    """Return True if the library keeps the device's heartbeat values.
-
-    toshiba-ac-community 0.8.1 added ac_heartbeat and on_heartbeat_callback;
-    older versions only keep the indoor and outdoor temperatures.
-    """
-    return hasattr(device, "ac_heartbeat") and hasattr(device, "on_heartbeat_callback")
-
-
 class ToshibaAcHeartbeatEntity(ToshibaAcEntity):
     """Base class for entities that subscribe to the device's heartbeat callback.
 
     The heartbeat arrives about every 15 minutes, also when no value changed.
-    Only create these entities when supports_heartbeat() is True.
     """
 
     async def async_added_to_hass(self) -> None:

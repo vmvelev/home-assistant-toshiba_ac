@@ -28,12 +28,7 @@ from homeassistant.const import (
 from homeassistant.helpers.typing import StateType
 
 from .const import DOMAIN
-from .entity import (
-    ToshibaAcEntity,
-    ToshibaAcHeartbeatEntity,
-    ToshibaAcStateEntity,
-    supports_heartbeat,
-)
+from .entity import ToshibaAcEntity, ToshibaAcHeartbeatEntity, ToshibaAcStateEntity
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -119,17 +114,10 @@ async def async_setup_entry(hass, config_entry, async_add_devices):
         new_entities.append(ToshibaTempSensor(device, "indoor_temperature"))
         new_entities.append(ToshibaTempSensor(device, "outdoor_temperature"))
 
-        if supports_heartbeat(device):
-            new_entities.extend(
-                ToshibaHeartbeatSensor(device, description)
-                for description in _HEARTBEAT_SENSOR_DESCRIPTIONS
-            )
-        else:
-            _LOGGER.debug(
-                "toshiba-ac-community does not keep heartbeat values, "
-                "no diagnostic sensors for %s",
-                device.name,
-            )
+        new_entities.extend(
+            ToshibaHeartbeatSensor(device, description)
+            for description in _HEARTBEAT_SENSOR_DESCRIPTIONS
+        )
 
     if new_entities:
         _LOGGER.info("Adding %d sensor entities", len(new_entities))
